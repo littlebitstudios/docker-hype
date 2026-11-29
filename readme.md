@@ -28,8 +28,10 @@ docker run -d \
   -p 3001:3001 \
   -e PUID=1000 -e PGID=1000 -e TZ=Etc/UTC \
   -v ./config:/config \
-  localhost/hype
+  ghcr.io/littlebitstudios/docker-hype:main
 ```
+
+The `:main` tag tracks the `main` branch; release tags are not published yet. To run a locally built image instead, substitute `localhost/hype`.
 
 Open <http://localhost:3001>. Hype is launched automatically. If you close it, right-click the blank space to find the menu where you can reopen Hype or open a terminal.
 

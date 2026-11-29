@@ -2,6 +2,13 @@
 
 This repository packages [Hype](https://github.com/omacom/hype), Omarchy's Markdown presentation app with a visual slide editor, into a container using LinuxServer.io's Selkies base image. Hype runs in the container and is served to a browser, so no local X server is needed.
 
+This repository is replicated on:
+- GitWorkshop: https://gitworkshop.dev/littlebitstudios.com/docker-hype
+- GitHub: https://github.com/littlebitstudios/docker-hype
+
+**This repository is managed by ngit. The only reason the .agents and .claude folders exist is to contain the ngit skill in case coding agents come across this repository.** If you want to contribute, you can send your PR or issue to GitHub anyway; I will sync any changes with ngit so they appear on GitWorkshop.
+
+
 ## Build
 
 ```sh

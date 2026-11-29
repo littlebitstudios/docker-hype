@@ -31,7 +31,8 @@ docker run -d \
   ghcr.io/littlebitstudios/docker-hype:main
 ```
 
-The `:main` tag tracks the `main` branch; release tags are not published yet. To run a locally built image instead, substitute `localhost/hype`.
+The `:main` tag tracks the `main` branch. The image is rebuilt automatically by a automatically running GitHub Action that checks Hype's releases.
+To run a locally built image instead, substitute `localhost/hype`.
 
 Open <http://localhost:3001>. Hype is launched automatically. If you close it, right-click the blank space to find the menu where you can reopen Hype or open a terminal.
 

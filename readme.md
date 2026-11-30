@@ -48,6 +48,8 @@ To run a locally built image instead, substitute `localhost/hype`.
 
 Open <http://localhost:3001>. Hype is launched automatically. If you close it, right-click the blank space to find the menu where you can reopen Hype or open a terminal.
 
+Hype's Open/Save dialogs use the bundled XDG desktop portal and render as a GTK chooser inside the Selkies desktop. The launcher creates a session D-Bus for Hype and the portal when the desktop has not supplied one, so no extra environment variables are needed. Files you want Hype to open should be placed in `/config` (or uploaded there with the Selkies sidebar's file transfer).
+
 `PUID`/`PGID` set the owner of the files in `/config` (the default is `911`). Keep `/config` as a named volume or bind mount so presentations and Hype's recovery data survive container recreation. Write talks into `/config`, for example `/config/talks/my-talk.md`.
 
 For GPU-accelerated rendering on a Linux host with a DRM device, add `--device /dev/dri:/dev/dri`. It is optional.

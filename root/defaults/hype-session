@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Hype's open/save dialogs use the XDG desktop portal, which needs a session bus.
+# Selkies' Wayland session starts labwc without one, so give Hype and its portal
+# a private bus. If the desktop already supplies one (e.g. PELORUS), reuse it.
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]; then
+  exec dbus-run-session -- "$0" "$@"
+fi
+
+exec hype open

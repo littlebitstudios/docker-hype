@@ -36,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="$(gh api --silent "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH?ref=main" --jq .content 2>/dev/null | base64 -d 2>/dev/null | tr -d '\r\n' || true)"
+          tag="$(gh api "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH?ref=main" --jq .content 2>/dev/null | base64 -d 2>/dev/null | tr -d '\r\n' || true)"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Rebuild image
@@ -47,7 +47,7 @@ jobs:
         run: |
           gh workflow run docker-publish.yml --ref main
           content="$(printf '%s\n' "$TAG" | base64 -w0)"
-          sha="$(gh api --silent "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH?ref=main" --jq .sha 2>/dev/null || true)"
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH?ref=main" --jq .sha 2>/dev/null || true)"
           if [ -n "$sha" ]; then
             gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH" \
               -f message="chore: record Hype $TAG build" \

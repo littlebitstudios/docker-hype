@@ -11,6 +11,8 @@ concurrency:
 
 permissions:
   actions: write
+  # GITHUB_TOKEN can commit the last-built release to .github/hype-version.
+  contents: write
 
 jobs:
   watch:
@@ -18,6 +20,7 @@ jobs:
     env:
       # No checkout in this job, so gh cannot infer the repo from .git.
       GH_REPO: ${{ github.repository }}
+      STATE_PATH: .github/hype-version
     steps:
       - name: Latest upstream release
         id: latest
@@ -33,7 +36,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="$(gh variable get HYPE_LAST_RELEASE_TAG 2>/dev/null || true)"
+          tag="$(gh api --silent "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH?ref=main" --jq .content 2>/dev/null | base64 -d 2>/dev/null | tr -d '\r\n' || true)"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
       - name: Rebuild image
@@ -43,5 +46,18 @@ jobs:
           TAG: ${{ steps.latest.outputs.tag }}
         run: |
           gh workflow run docker-publish.yml --ref main
-          gh variable set HYPE_LAST_RELEASE_TAG --body "$TAG"
+          content="$(printf '%s\n' "$TAG" | base64 -w0)"
+          sha="$(gh api --silent "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH?ref=main" --jq .sha 2>/dev/null || true)"
+          if [ -n "$sha" ]; then
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH" \
+              -f message="chore: record Hype $TAG build" \
+              -f content="$content" \
+              -f sha="$sha" \
+              -f branch=main >/dev/null
+          else
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$STATE_PATH" \
+              -f message="chore: record Hype $TAG build" \
+              -f content="$content" \
+              -f branch=main >/dev/null
+          fi
           echo "Triggered docker-publish.yml for Hype $TAG"

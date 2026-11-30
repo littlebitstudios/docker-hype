@@ -8,6 +8,11 @@ This repository is replicated on:
 
 **This repository is managed by ngit. The only reason the .agents and .claude folders exist is to contain the ngit skill in case coding agents come across this repository.** If you want to contribute, you can send your PR or issue to GitHub anyway; I will sync any changes with ngit so they appear on GitWorkshop.
 
+## Run with SealSkin
+
+This container is built on the Selkies base image, including compatiblility with SealSkin (https://sealskin.org), a multi-session manager that runs Selkies containers.
+
+At https://github.com/littlebitstudios/sealskin-apps is a SealSkin app registry containing all Selkies apps packaged by LittleBit Studios.
 
 ## Build
 

@@ -15,6 +15,9 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
+    env:
+      # No checkout in this job, so gh cannot infer the repo from .git.
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Latest upstream release
         id: latest

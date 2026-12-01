@@ -10,7 +10,7 @@ This repository is replicated on:
 
 ## Run with SealSkin
 
-This container is built on the Selkies base image, including compatiblility with SealSkin (https://sealskin.org), a multi-session manager that runs Selkies containers.
+This container is built on the Selkies base image, including compatiblility with SealSkin (https://sealskin.app), a multi-session manager that runs Selkies containers.
 
 At https://github.com/littlebitstudios/sealskin-apps is a SealSkin app registry containing all Selkies apps packaged by LittleBit Studios.
 
